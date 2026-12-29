@@ -47,7 +47,10 @@ export interface Career {
 
 /** Everything a student tells us. It never leaves their browser. */
 export interface Answers {
+  /** The career they walked in with, when it is one of ours. */
   idea: string | null;
+  /** Or their own words for one that isn't. Shown back to them, never scored. */
+  ideaText: string | null;
   origin: Origin | null;
   /** Question id to 1..5. */
   interests: Record<string, number>;

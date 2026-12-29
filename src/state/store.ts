@@ -18,10 +18,11 @@ export interface Session {
 
 export const KEY = 'taqdeer.v1';
 export const MAX_SHORTLIST = 5;
+export const MAX_IDEA = 40;
 export const MAX_BUDGET = 20_000_000;
 
 export const emptyAnswers = (): Answers => ({
-  idea: null, origin: null, interests: {}, topics: [], talents: {}, stream: null,
+  idea: null, ideaText: null, origin: null, interests: {}, topics: [], talents: {}, stream: null,
   inter: null, matric: null, marks: {}, clinical: null, fiveYears: null,
 });
 export const emptySession = (): Session => ({
@@ -37,6 +38,10 @@ const rating = (v: unknown): number | null => (Number.isInteger(v) ? numberIn(v,
 const bool = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : null);
 const strings = (v: unknown, max: number): string[] =>
   Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string' && /^[a-z0-9-]{1,160}$/.test(x)))].slice(0, max) : [];
+
+/** Free text a student typed. One short line, without control or text-direction characters. */
+const words = (v: unknown): string | null =>
+  typeof v === 'string' ? v.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim().slice(0, MAX_IDEA) || null : null;
 
 function pick<K extends string>(keys: readonly K[], source: unknown, read: (v: unknown) => number | null): Partial<Record<K, number>> {
   const from = bag(source);
@@ -59,6 +64,7 @@ export function parseSession(raw: string | null): Session {
   return {
     answers: {
       idea: oneOf(slugs, a['idea']),
+      ideaText: oneOf(slugs, a['idea']) ? null : words(a['ideaText']),
       origin: oneOf(ORIGINS, a['origin']),
       interests: pick(INTEREST_QUESTIONS.map((q) => q.id), a['interests'], rating) as Record<string, number>,
       topics: [...new Set(topics.filter((t): t is number => Number.isInteger(t) && t >= 1 && t <= TOPICS.length))].slice(0, 3),

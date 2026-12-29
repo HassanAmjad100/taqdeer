@@ -122,6 +122,16 @@ export default function Paths() {
         </section>
       )}
 
+      {!herd && answers.ideaText && (
+        <section class="herd-check unknown">
+          <div class="stack">
+            <p>You walked in with <b>{answers.ideaText}</b>{answers.origin ? <> and said "{ORIGIN_TEXT[answers.origin]}"</> : null}.</p>
+            <h2>That one isn't on our list yet.</h2>
+            <p>We cover 31 careers so far, so we can't say how it compares with the ones below. If you're drawn to it, talk to someone who does it before you rule it in or out.</p>
+          </div>
+        </section>
+      )}
+
       <ol class="path-list">
         {shortlist.map((fit) => {
           const { career } = fit;

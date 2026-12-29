@@ -139,3 +139,40 @@ test('careers and universities can be read without JavaScript', async ({ browser
   await expect(page.locator('noscript .note')).toBeVisible();
   await context.close();
 });
+
+const box = 'The career people have in mind';
+test('the first question works from the keyboard alone', async ({ page }) => {
+  await page.goto('/start/');
+  await page.getByLabel(box).focus();
+  await page.keyboard.type('engin');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  const second = await page.getByRole('option').nth(1).textContent();
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel(box)).toHaveValue(second!);
+  await expect(page.getByRole('listbox')).toBeHidden();
+  await page.getByLabel(box).fill('');
+  await expect(page.getByRole('button', { name: 'No idea yet, go on' })).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('option')).toHaveCount(31);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('listbox')).toBeHidden();
+});
+
+test('short forms count, and going straight on keeps them', async ({ page }) => {
+  await page.goto('/start/');
+  await page.getByLabel(box).fill('M.B.B.S');
+  await page.getByRole('button', { name: 'Next' }).click();
+  expect((await saved(page)).answers).toMatchObject({ idea: 'doctor', ideaText: null });
+});
+
+test('a career we do not have is kept in their words and never run as code', async ({ page }) => {
+  await seed(page, { ...finished, answers: { ...finished.answers, idea: null } });
+  await page.goto('/start/');
+  await page.getByLabel(box).fill('<b>Pilot</b>');
+  await expect(page.getByText("not one of our 31 careers")).toBeVisible();
+  await page.goto('/paths/');
+  await expect(page.locator('.herd-check')).toContainText('You walked in with <b>Pilot</b>');
+  await expect(page.locator('.herd-check')).toContainText("isn't on our list yet");
+  await expect(page.locator('.path-list > li').first()).toBeVisible();
+});

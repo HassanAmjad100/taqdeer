@@ -3,7 +3,9 @@ import { expect, finished, saved, seed, test } from './helpers';
 test('a student goes from the front page to a printed plan', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('main').getByRole('link', { name: 'Find my path' }).first().click();
-  await page.getByLabel('The career people have in mind').selectOption('doctor');
+  await page.getByLabel('The career people have in mind').fill('doct');
+  await page.getByRole('option', { name: 'Doctor' }).click();
+  await expect(page.getByLabel('The career people have in mind')).toHaveValue('Doctor');
   await page.getByLabel('My family wants it for me').check();
   await page.getByRole('button', { name: 'Next' }).click();
 

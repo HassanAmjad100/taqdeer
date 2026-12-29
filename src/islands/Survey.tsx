@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { CAREERS } from '../domain/careers';
 import { to } from '../domain/links';
 import { readPercent } from '../domain/percent';
 import { INTEREST_QUESTIONS, ORIGIN_TEXT, STREAM_TEXT, TALENT_TEXT, TOPICS } from '../domain/questions';
-import { FAMILIES, ORIGINS, STREAMS, SUBJECTS, TALENTS, type Answers } from '../domain/types';
+import { ORIGINS, STREAMS, SUBJECTS, TALENTS, type Answers } from '../domain/types';
 import { canRemember } from '../state/store';
 import { useSession } from '../state/useSession';
+import CareerBox from './CareerBox';
 import { Loading, NumberField } from './parts';
 
 type Step = { kind: 'idea' | 'topics' | 'talents' | 'school' | 'practical' } | { kind: 'interest'; index: number };
@@ -130,14 +130,8 @@ export default function Survey() {
           {title('What does everyone say you should become?')}
           <p class="lead">Put their answer here, or yours if you have one. We'll set it aside and compare it with you at the end.</p>
           <div class="narrow stack">
-            <div class="field">
-              <label for="idea">The career people have in mind</label>
-              <select id="idea" value={a.idea ?? ''} onChange={(e) => set({ idea: e.currentTarget.value || null, ...(e.currentTarget.value ? {} : { origin: null }) })}>
-                <option value="">Nothing in particular</option>
-                {FAMILIES.map((f) => <optgroup label={f}>{CAREERS.filter((c) => c.family === f).map((c) => <option value={c.slug}>{c.name}</option>)}</optgroup>)}
-              </select>
-            </div>
-            {a.idea && (
+            <CareerBox slug={a.idea} text={a.ideaText} onValue={(idea, ideaText) => set({ idea, ideaText, ...(idea || ideaText ? {} : { origin: null }) })} />
+            {(a.idea || a.ideaText) && (
               <fieldset class="stack">
                 <legend><b>Where did that idea come from?</b></legend>
                 <div class="pills">{ORIGINS.map((o) => (
@@ -240,7 +234,7 @@ export default function Survey() {
       <div class="survey-foot">
         {step > 0 ? <button type="button" class="btn line" onClick={back}>Back</button> : <span />}
         <p class="error" role="status">{nudge}</p>
-        <button type="button" class="btn" onClick={advance}>{step === STEPS.length - 1 ? 'Show my paths' : current.kind === 'idea' && !a.idea ? 'No idea yet, go on' : 'Next'}</button>
+        <button type="button" class="btn" onClick={advance}>{step === STEPS.length - 1 ? 'Show my paths' : current.kind === 'idea' && !a.idea && !a.ideaText ? 'No idea yet, go on' : 'Next'}</button>
       </div>
       {session.finished && <p class="small"><a href={to('/paths/')}>Go back to my paths</a></p>}
     </div>
