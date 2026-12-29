@@ -45,3 +45,10 @@ test('the photo of the maker loads', async ({ page }) => {
   await photo.scrollIntoViewIfNeeded();
   await expect.poll(() => photo.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBe(800);
 });
+
+test('the LinkedIn button points at the right profile', async ({ page }) => {
+  for (const path of ['/', '/about/']) {
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: 'Message me on LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/hassan-amjad-ali/');
+  }
+});
