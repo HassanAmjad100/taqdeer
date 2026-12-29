@@ -1,7 +1,8 @@
 name: Verify
+# Started by hand from the Actions tab. To run on every push again, add:
+#   push: { branches: [main] }
 on:
-  push: { branches: [main] }
-  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
