@@ -3,7 +3,7 @@
  * It drops the page-level CSP because preview hosts add scripts of their own.
  * Publish dist/ for the real site.
  */
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
 const root = 'dist-portable';
@@ -24,3 +24,10 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
 for (const file of files.filter((f) => f.endsWith('.css'))) {
   await writeFile(file, (await readFile(file, 'utf8')).replace(/url\((["']?)\/(?!\/)/g, `url($1${relative(dirname(file), root)}/`));
 }
+// Some preview hosts reserve names that start with an underscore.
+for (const file of files.filter((f) => /\.(html|css|js)$/.test(f))) {
+  await writeFile(file, (await readFile(file, 'utf8')).replaceAll('_astro/', 'assets/'));
+}
+await rename(join(root, '_astro'), join(root, 'assets'));
+// These only mean something at the root of a real domain.
+for (const name of ['_headers', 'robots.txt', 'sitemap.xml']) await rm(join(root, name), { force: true });
