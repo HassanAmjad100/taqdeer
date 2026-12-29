@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Sheep from '../components/Sheep.astro';
+import { to } from '../domain/links';
+---
+<Base title="Page not found: Shauq" description="This page doesn't exist." noindex>
+  <div class="wrap page lost">
+    <div class="stack"><h1>You left the path entirely</h1><p class="lead">This page doesn't exist. Good instinct, wrong address.</p><div class="row"><a class="btn big" href={to('/')}>Go to the start</a><a href={to('/universities/')}>Find a university</a></div></div>
+    <Sheep class="odd" />
+  </div>
+</Base>
+<style>
+  .lost { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  .stack { --gap: 24px; }
+  .lost :global(.leg), .lost :global(.face) { fill: #fff; } .lost :global(.eye) { fill: var(--night); }
+  .lost :global(svg) { width: 100%; transform: scaleX(-1); }
+  @media (max-width: 720px) { .lost { grid-template-columns: 1fr; } }
+</style>

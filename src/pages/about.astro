@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import programmes from '../data/programmes.json';
+import universities from '../data/universities.json';
+import { RULES } from '../domain/scoring';
+import { to } from '../domain/links';
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+const n = (status: string) => programmes.filter((p) => p.fee.status === status).length;
+const closing = programmes.filter((p) => p.merit.closing !== null).length;
+---
+<Base title="How Shauq works, and what it doesn't know" description="How the matching is scored, where the university data comes from, and what happens to your answers.">
+  <article class="wrap page">
+    <h1>How it works, and what it doesn't know</h1>
+    <section>
+      <h2>The matching</h2>
+      <div class="stack">
+        <p>There's no AI in it. You answer a set of questions and fixed rules score 31 careers against your answers. Anyone can check the arithmetic.</p>
+        <p>Interests count for {pct(RULES.weights.interest)}, favourite topics {pct(RULES.weights.topic)}, talents {pct(RULES.weights.talent)} and school marks {pct(RULES.weights.subject)}. A career drops out if your Inter group or marks can't get you into the degree. We show at most {RULES.perFamily} from one field, so that four kinds of engineering don't fill your list.</p>
+        <p>Interest types for most careers come from <a href="https://www.onetonline.org/" rel="noopener noreferrer">O*NET</a>, the US government's job database. The weights are our own judgement. We haven't tested them on enough students to call them proven, and we'll change them as we learn.</p>
+      </div>
+    </section>
+    <section id="data">
+      <h2>The university data</h2>
+      <div class="stack">
+        <p>It covers {universities.length} universities, campuses and medical colleges in Lahore and Islamabad, and {programmes.length} programmes. All of it was last checked on 27 December 2026.</p>
+        <dl>
+          <div><dt>Official</dt><dd>From the university's own page. {n('Official')} fees.</dd></div>
+          <div><dt>Calculated</dt><dd>Added up from the university's own published charges. {n('Calculated')} fees.</dd></div>
+          <div><dt>Unofficial</dt><dd>From a news or education site, or from an older year. {n('Unofficial')} fees.</dd></div>
+          <div><dt>Not found</dt><dd>We looked and found nothing usable. {n('Not found')} fees.</dd></div>
+        </dl>
+        <p>We have a closing merit for {closing} programmes. Fees leave out hostel, transport, books and tax. Every university has its own merit formula, so 80% at one and 80% at another don't mean the same thing.</p>
+        <p>We don't show job chances, salaries or rankings, because we have no figures we'd trust you to plan around.</p>
+      </div>
+    </section>
+    <section id="privacy">
+      <h2>Your answers</h2>
+      <div class="stack">
+        <p>Your marks, answers and budget are saved in this browser and nowhere else. We have no accounts, no database and no tracking, so there's nothing for us to read, sell or lose. The company hosting the site can see ordinary visit logs, such as your IP address.</p>
+        <p>On a shared phone or a school computer, use "Clear my answers" at the bottom of the page when you finish.</p>
+      </div>
+    </section>
+    <a class="btn big" href={to('/start/')}>Find my path</a>
+  </article>
+</Base>
+<style>
+  h1 { max-width: 17ch; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 24px 56px; border-top: 1px solid var(--line); padding-block: clamp(36px, 5vw, 60px); }
+  h1 + section { margin-top: 56px; }
+  h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+  section .stack { --gap: 1.2rem; font-size: 1.1rem; }
+  dl div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 16px; padding-block: 8px; }
+  dt { font-weight: 650; }
+  @media (max-width: 760px) { section { grid-template-columns: 1fr; } }
+</style>

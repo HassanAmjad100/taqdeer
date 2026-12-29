@@ -1,0 +1,132 @@
+---
+import Sheep from './Sheep.astro';
+/** Decorative. It reads well as a still picture, so it needs neither JavaScript nor motion. */
+const flock = Array.from({ length: 24 });
+---
+<div class="flock" data-flock>
+  <svg class="land" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <g fill="#fff" opacity=".8">
+      <circle cx="90" cy="40" r="1.6"/><circle cx="240" cy="96" r="1.1"/><circle cx="410" cy="26" r="1.4"/><circle cx="560" cy="110" r="1.8"/>
+      <circle cx="700" cy="52" r="1.1"/><circle cx="872" cy="22" r="1.7"/><circle cx="1010" cy="92" r="1.2"/><circle cx="1190" cy="40" r="1.9"/>
+      <circle cx="1330" cy="104" r="1.2"/><circle cx="1480" cy="58" r="1.6"/><circle cx="1555" cy="14" r="1.1"/>
+    </g>
+    <path fill="#14233d" d="M0 214C150 150 270 176 420 196S700 128 880 172s300 40 420 2 220-26 300 6v240H0Z"/>
+    {/* Minar-e-Pakistan, Lahore */}
+    <g class="minar" fill="#1d3560" transform="translate(0 44)">
+      <path d="M322 214l10-14h56l10 14ZM336 200l6-18h36l6 18ZM347 182c5-28 7-60 8-94h10c1 34 3 66 8 94ZM351 92h18v-6h-18ZM353 86c1-9 4-14 7-20 3 6 6 11 7 20Z"/>
+    </g>
+    {/* Faisal Mosque, Islamabad */}
+    <g class="mosque" fill="#1d3560" transform="translate(-40 62)">
+      <path d="M1140 190l78-78 78 78ZM1120 190l98-62 98 62ZM1106 192v-98l5-26 5 26v98ZM1320 192v-98l5-26 5 26v98ZM1156 192v-78l4-22 4 22v78ZM1272 192v-78l4-22 4 22v78Z"/>
+      <path d="M1096 188h244v14h-244Z"/>
+    </g>
+    <path fill="#1f4c94" d="M0 268c210-66 420-54 640-22s420 26 600-20 280-16 360 4v200H0Z"/>
+    <path fill="#6aa8ff" d="M0 330c260-62 520-44 800-18s560 4 800-36v150H0Z"/>
+  </svg>
+  <div class="herd">{flock.map(() => <div class="sheep"><Sheep /></div>)}</div>
+</div>
+
+<style is:global>
+  .flock { position: relative; height: clamp(300px, 40vw, 520px); overflow: hidden; }
+  .flock .land { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .herd { position: absolute; inset: 0; }
+  @media (max-width: 700px) { .land .minar { transform: translate(245px, 40px); } .land .mosque { transform: translate(-290px, 58px); } }
+  .sheep { position: absolute; left: 0; bottom: 0; width: 100px; transform-origin: 50% 100%; touch-action: manipulation; }
+  .sheep-art { display: block; width: 100%; height: auto; overflow: visible; }
+  .sheep-art .wool { fill: #fff; }
+  .sheep-art .shade { fill: #c3d6f5; }
+  .sheep-art .leg, .sheep-art .face { fill: #0d1524; }
+  .sheep-art .eye { fill: #fff; }
+  .odd .sheep-art .wool, .sheep-art.odd .wool { fill: #ff6b7a; }
+  .odd .sheep-art .shade, .sheep-art.odd .shade { fill: #d8404f; }
+  .sheep-art .leg { transform-box: fill-box; transform-origin: 50% 0; animation: walk .9s ease-in-out infinite alternate; }
+  .sheep-art .leg.b { animation-direction: alternate-reverse; }
+  .sheep-art .head { transform-box: fill-box; transform-origin: 0 60%; animation: nod 1.8s ease-in-out infinite alternate; }
+  .sheep:nth-child(3n) .leg { animation-duration: 1.05s; animation-delay: -.4s; }
+  .sheep:nth-child(3n + 1) .leg { animation-delay: -.7s; }
+  .sheep:nth-child(even) .head { animation-delay: -1.1s; }
+  @keyframes walk { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+  @keyframes nod { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+</style>
+
+<script>
+  /**
+   * Everyone walks right. One walks left. Tap any sheep and it turns around too.
+   * Only `transform` changes per frame, and nothing runs while off screen.
+   */
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-flock]')) {
+    const els = [...root.querySelectorAll<HTMLElement>('.sheep')];
+    const lanes = [
+      { bottom: 0.37, size: 0.5, speed: 13 },
+      { bottom: 0.25, size: 0.78, speed: 20 },
+      { bottom: 0.1, size: 1.12, speed: 29 },
+    ];
+    const s0 = (i: number) => Math.sin(i * 12.9898) * 2;
+    const ODD = 8; // stands in the front lane
+    let width = 0;
+    let height = 0;
+    const flock = els.map((el, i) => {
+      const lane = i === ODD ? 2 : i % 3;
+      // Bunched up, the way sheep walk, with a gap behind the group.
+      const place = ((i * 0.618 + s0(i) * 0.09) % 1) * 0.86;
+      return { el, lane, at: place, dir: i === ODD ? -1 : 1, wobble: ((i * 37) % 11) / 10 };
+    });
+    flock[ODD]!.at = 0.66;
+
+    const place = () => {
+      const scale = Math.max(0.62, Math.min(1.25, width / 1100));
+      for (const s of flock) {
+        const lane = lanes[s.lane]!;
+        const size = lane.size * scale;
+        const span = width + 240 * scale;
+        const x = s.at * span - 140 * scale;
+        // The hills dip in the middle and rise to the sides.
+        const lift = Math.sin((x / Math.max(width, 1)) * Math.PI) * height * 0.012;
+        const y = -(lane.bottom * height + s.wobble * 7 - lift);
+        s.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(size * s.dir).toFixed(3)}, ${size.toFixed(3)})`;
+      }
+    };
+    const paint = () => flock.forEach((s) => {
+      s.el.style.zIndex = String(s.lane * 10 + (s.dir < 0 ? 5 : 0));
+      s.el.classList.toggle('odd', s.dir < 0);
+    });
+    const measure = () => { width = root.clientWidth; height = root.clientHeight; place(); };
+
+    let last = 0;
+    let frame = 0;
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      for (const s of flock) {
+        s.at += (s.dir * lanes[s.lane]!.speed * (1 + s.wobble * 0.18) * dt) / (width + 240);
+        if (s.at > 1.02) s.at = -0.02;
+        if (s.at < -0.02) s.at = 1.02;
+      }
+      place();
+      frame = requestAnimationFrame(tick);
+    };
+    const run = (on: boolean) => {
+      cancelAnimationFrame(frame);
+      if (on && !still.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    };
+
+    paint();
+    measure();
+    root.classList.add('ready');
+    new ResizeObserver(measure).observe(root);
+    let visible = false;
+    new IntersectionObserver(([entry]) => { visible = entry!.isIntersecting; run(visible); }).observe(root);
+    still.addEventListener('change', () => run(visible));
+
+    const hint = document.querySelector<HTMLElement>('[data-flock-count]');
+    flock.forEach((s) => s.el.addEventListener('pointerdown', () => {
+      s.dir *= -1;
+      paint();
+      place();
+      const turned = flock.filter((x) => x.dir < 0).length;
+      if (hint) hint.textContent = turned === flock.length ? 'All of them. Now it is just a herd going left.' : turned === 0 ? 'Back in line.' : `${turned} of ${flock.length} going their own way.`;
+    }));
+  }
+</script>

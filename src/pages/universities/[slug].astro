@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import programmesJson from '../../data/programmes.json';
+import universitiesJson from '../../data/universities.json';
+import { careerBySlug } from '../../domain/careers';
+import { to } from '../../domain/links';
+import { rupees, yearCost } from '../../domain/money';
+import { longDate } from '../../domain/plan';
+import type { Programme, University } from '../../domain/types';
+
+export function getStaticPaths() {
+  const programmes = programmesJson as unknown as Programme[];
+  return (universitiesJson as unknown as University[]).map((uni) => ({ params: { slug: uni.slug }, props: { uni, programmes: programmes.filter((p) => p.uni === uni.slug) } }));
+}
+interface Props { uni: University; programmes: Programme[] }
+const { uni, programmes } = Astro.props;
+const host = (link: string) => new URL(link).hostname.replace(/^www\./, '');
+const cost = (p: Programme) => {
+  const c = yearCost(p.fee);
+  return c ? `${c.complete ? '' : 'At least '}${rupees(c.amount)}` : 'Not found';
+};
+const d = uni.dates;
+---
+<Base title={`${uni.name}: fees, tests and merit`} description={`Fees, entry tests, minimum marks and closing merits for ${programmes.length || 'the'} programmes at ${uni.name}, ${uni.city}, with sources.`}>
+  <div class="wrap page">
+    <p><a href={to('/universities/')}>All universities</a></p>
+    <h1>{uni.name}</h1>
+    <p class="row tags"><span class="tag">{uni.city}</span>{uni.women && <span class="tag coral">Women only</span>}{uni.kind === 'college' && <span class="tag">Admits through UHS</span>}</p>
+
+    {uni.status === 'closed' && <p class="note">This campus has stopped taking new students, according to HEC's list.</p>}
+    {uni.status === 'none' && <p class="note">{uni.statusNote === 'No degree after 12th found' ? "We didn't find a degree here that you can start after 12th." : "We couldn't find fees or merits for this university online. Call its admissions office."}</p>}
+
+    {d && (
+      <section class="dates">
+        <div class="stack"><h2>Dates</h2>
+          {d.deadline && <p class="deadline">Next deadline: <b>{longDate(d.deadline)}</b></p>}
+          <p>{d.text}</p>
+          {d.applyFee && d.applyFee !== 'Not found' && <p class="mute">Cost to apply (Rs): {d.applyFee}</p>}
+          <p class="mute small">{d.source && <a href={d.source} rel="noopener noreferrer nofollow">{host(d.source)}</a>}{d.checked && `, checked ${longDate(d.checked)}`}{d.status === 'Unofficial' && ', unofficial'}</p>
+        </div>
+        {d.aid && !/^Not (found|checked)/.test(d.aid) && <div class="stack"><h2>Scholarships and aid</h2><p>{d.aid}</p></div>}
+      </section>
+    )}
+
+    {programmes.length > 0 && (
+      <section class="list">
+        <h2>{programmes.length === 1 ? 'One programme' : `${programmes.length} programmes`} we found</h2>
+        <ul>
+          {programmes.map((p) => (
+            <li>
+              <div class="stack">
+                <h3>{p.name}</h3>
+                {p.unit !== uni.name && /\(/.test(p.unit) && <p class="mute">{p.unit}</p>}
+                {p.careers.length > 0 && <p class="small">Leads to {p.careers.slice(0, 3).map((c, i) => <>{i > 0 && ', '}<a href={to(`/careers/${c}/`)}>{careerBySlug.get(c)?.name}</a></>)}</p>}
+              </div>
+              <dl>
+                <div><dt>First year</dt><dd><b>{cost(p)}</b>{p.fee.status !== 'Not found' && <span class="mute"> {p.fee.status.toLowerCase()}{p.fee.source && <>, <a href={p.fee.source} rel="noopener noreferrer nofollow">{host(p.fee.source)}</a></>}</span>}</dd></div>
+                <div><dt>Last closing merit</dt><dd>{p.merit.closing !== null ? <><b>{p.merit.closing}%</b> <span class="mute">{p.merit.detail}</span></> : <span>{p.merit.detail ?? 'Not found'}</span>}{p.merit.source && <span class="mute"> {p.merit.status.toLowerCase()}, <a href={p.merit.source} rel="noopener noreferrer nofollow">{host(p.merit.source)}</a></span>}</dd></div>
+                <div><dt>Merit formula</dt><dd>{p.merit.formula ?? 'Not found'}</dd></div>
+                <div><dt>Minimum marks</dt><dd>{p.minimum ?? 'Not found'}</dd></div>
+                <div><dt>Entry test</dt><dd>{p.test ?? 'Not found'}</dd></div>
+                {p.notes && <div><dt>Notes</dt><dd class="mute">{p.notes}</dd></div>}
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
+<style>
+  h1 { margin-top: 14px; font-size: clamp(2.1rem, 5.4vw, 4.6rem); }
+  .tags { margin-top: 20px; }
+  .note { margin-top: 32px; }
+  h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+  .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 36px 64px; background: var(--navy); border-radius: 22px; padding: clamp(24px, 4vw, 44px); margin-top: 40px; }
+  .deadline { font-size: 1.25rem; }
+  .list { margin-top: clamp(48px, 7vw, 88px); }
+  .list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px 64px; padding-block: 32px; border-top: 1px solid var(--line); }
+  .list ul { margin-top: 28px; }
+  .list .stack { --gap: 8px; }
+  dl { display: grid; gap: 10px; }
+  dl div { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 16px; }
+  dt { color: var(--mute); }
+  dd { overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .list li { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { dl div { grid-template-columns: 1fr; gap: 0; } }
+</style>

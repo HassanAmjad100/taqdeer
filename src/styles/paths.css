@@ -1,0 +1,32 @@
+.paths > * + * { margin-top: clamp(36px, 5vw, 64px); }
+.empty { --gap: 24px; max-width: 760px; }
+.plain li { padding-left: 1.2em; position: relative; }
+.plain li::before, .why li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
+.meter { display: grid; grid-template-columns: 9.2em 1fr 2em; align-items: center; gap: 14px; font-size: 1rem; }
+.meter .track { height: 14px; border-radius: 4px; background: #343c44; overflow: hidden; }
+.meter .fill { display: block; height: 100%; }
+.love .fill { background: var(--coral); } .strength .fill { background: var(--sky); }
+.meter b { text-align: end; font-variant-numeric: tabular-nums; }
+.herd-check { background: var(--navy); border-radius: 22px; padding: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px 56px; align-items: end; }
+.herd-check h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.herd-check .track { background: #2e4673; }
+.herd-bars, .bars { display: grid; gap: 10px; }
+.bars { max-width: 480px; }
+.path-list > li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px 64px; padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line); }
+.path-list > li > .stack { --gap: 1.3rem; }
+.path-list .why { --gap: .8rem; }
+.path-list .why ul + h3 { margin-top: 1.8rem; }
+.why ul { display: grid; gap: 8px; }
+.why li { position: relative; padding-left: 1.2em; }
+.why h3 { font-size: 1.15rem; }
+.blind { background: var(--coral); color: var(--ink); border-radius: 22px; padding: clamp(24px, 4vw, 52px); }
+.blind > * + * { margin-top: 20px; }
+.blind :focus-visible { outline-color: var(--ink); }
+.blind-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.blind-pair button { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; text-align: start; padding: clamp(20px, 2.6vw, 34px); border: 0; border-radius: 16px; background: #fff; color: var(--ink); font-size: 1.125rem; line-height: 1.45; }
+.blind-pair button:hover { background: #ffe9eb; }
+.won-name { font-size: clamp(2rem, 5.4vw, 4.4rem); max-width: none; }
+.missed ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 48px; }
+.missed h3 + p { margin-top: 8px; }
+.missed { --gap: 24px; }
+@media (max-width: 800px) { .herd-check, .path-list > li, .blind-pair { grid-template-columns: 1fr; } .meter { grid-template-columns: 8.4em 1fr 2em; gap: 10px; } }

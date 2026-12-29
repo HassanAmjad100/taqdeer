@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-portable/
+.astro/
+test-results/
+playwright-report/
+.env*
+.DS_Store

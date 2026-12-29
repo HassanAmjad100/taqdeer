@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import Flock from '../components/Flock.astro';
+import Sheep from '../components/Sheep.astro';
+import TwoDays from '../islands/TwoDays';
+import programmes from '../data/programmes.json';
+import universities from '../data/universities.json';
+import { to } from '../domain/links';
+
+const listed = universities.filter((u) => u.status === 'listed');
+const by = (city: string) => listed.filter((u) => u.city === city);
+const short = (name: string) => name.replace(/, (Lahore|Islamabad|Rawat) campus(es)?$/, '').replace(/^.*\((UET|GCU|LUMS|UMT|UCP|UOL|ITU|CUST|IIUI|NUTECH|UBAS)\)$/, '$1');
+const noMerit = programmes.filter((p) => p.merit.closing === null).length;
+---
+<Base title="Shauq: find a career you'd enjoy, not the one everyone picks" description="A free career planner for 11th and 12th graders in Pakistan. Start with what you enjoy, then see the universities in Lahore and Islamabad that teach it.">
+  <section class="hero">
+    <div class="wrap hero-copy">
+      <h1>Everyone is going <br />that way. Are you?</h1>
+      <div class="hero-side">
+        <p class="lead">Shauq helps students in 11th and 12th find work they'd enjoy, then shows which universities in Lahore and Islamabad teach it.</p>
+        <div class="row"><a class="btn big" href={to('/start/')}>Find my path</a><span class="mute">17 short steps. Free, no account.</span></div>
+      </div>
+    </div>
+    <Flock />
+    <p class="hint wrap" data-flock-count aria-hidden="true">Tap a sheep.</p>
+  </section>
+
+  <section class="idiom">
+    <div class="wrap band idiom-grid">
+      <div>
+        <p class="urdu idiom-word" lang="ur" dir="rtl">بھیڑ چال</p>
+        <p class="idiom-say">bhair chaal, "the way sheep walk"</p>
+      </div>
+      <div class="stack idiom-text">
+        <h2>We already have a word for it.</h2>
+        <p>A cousin did medicine, so you take Pre-Medical. Friends pick ICS, so you do too. Somebody's uncle says there's money in it. Nobody asks whether you'd want to do that work on an ordinary Tuesday for thirty years.</p>
+        <p>The word we'd like you to use is <span lang="ur-Latn"><b>shauq</b></span>: the thing you do without being told to.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band try">
+    <div class="wrap">
+      <h2>Which of these days would you rather have?</h2>
+      <TwoDays client:visible />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="how-title">What happens when you start</h2>
+      <ol class="how">
+        <li>
+          <div class="stack"><h3>You write down everyone else's answer first</h3><p class="mute">The career your family, friends or tuition centre has in mind goes in at the start. We put it aside and come back to it at the end.</p></div>
+          <div class="shot aside"><span class="mute">Set aside for later</span><b>Doctor</b><span>"My family wants it for me"</span></div>
+        </li>
+        <li>
+          <div class="stack"><h3>What you enjoy counts for more than your marks</h3><p class="mute">Interests and favourite topics make up 60% of a match. Marks are 20%, and what you're good at is the other 20%.</p></div>
+          <div class="shot"><p class="shares" role="img" aria-label="Interests 40%, topics 20%, talents 20%, marks 20%"><span class="s1">Interests 40</span><span class="s2">Topics 20</span><span class="s3">Talents 20</span><span class="s4">Marks 20</span></p></div>
+        </li>
+        <li>
+          <div class="stack"><h3>You get three or four paths, each with its reasons</h3><p class="mute">Every reason is something you told us. If you can't choose, compare the working days with the job titles hidden.</p></div>
+          <div class="shot"><b>Architect</b><span>You'd enjoy this: "make something in my own style when I could just copy a sample".</span><span class="mute">The hard part: five years, with late nights in the studio.</span></div>
+        </li>
+        <li>
+          <div class="stack"><h3>Then money, marks and dates</h3><p class="mute">Set what your family can pay. See the entry test score you'd need to reach last year's closing merit, and leave with a plan you can print or send on WhatsApp.</p></div>
+          <div class="shot"><b>BS Computer Science, COMSATS Lahore</b><span>With 88% in Matric and 84% in Inter you'd need <strong>86%</strong> in the NTS NAT to reach last year's 85.</span></div>
+        </li>
+      </ol>
+      <p class="small mute how-note">The answers in these examples are made up. The COMSATS merit is from its Fall 2026 list.</p>
+    </div>
+  </section>
+
+  <section class="cities">
+    <div class="wrap band">
+      <h2>{programmes.length} programmes, two cities</h2>
+      <p class="lead">Fees, tests and merits for the recognised universities we found in Lahore and Islamabad, with a link to where each figure came from.</p>
+      {(['Lahore', 'Islamabad'] as const).map((city) => (
+        <div class="city">
+          <h3>{city}</h3>
+          <p>{by(city).map((u) => <><a href={to(`/universities/${u.slug}/`)}>{short(u.name)}</a>{' '}</>)}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap honest">
+      <h2>What it can't tell you yet</h2>
+      <ul class="stack">
+        <li>Whether the matching is right for you. The rules are our own judgement and students are only now starting to test them, so use the result to start a conversation.</li>
+        <li>Your chance of getting a job. We have no reliable numbers for that, so we don't show any.</li>
+        <li>Every closing merit. {noMerit} of the {programmes.length} programmes have no percentage we could find, and we say so on each one.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap last-in">
+      <Sheep class="odd last-sheep" />
+      <div class="stack">
+        <h2>Turn around.</h2>
+        <a class="btn dark big" href={to('/start/')}>Find my path</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-copy { padding-block: clamp(24px, 4vw, 56px) 0; display: grid; gap: clamp(24px, 3vw, 40px); }
+  .hero-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px clamp(28px, 5vw, 80px); align-items: center; }
+  .hero-side .lead { max-width: 46ch; }
+  .hero { position: relative; }
+  .hero :global(.flock) { margin-top: clamp(-20px, -1vw, 0px); }
+  .hint { position: absolute; inset-inline: 0; bottom: 10px; color: var(--ink); font-weight: 600; pointer-events: none; font-size: .9375rem; }
+  @media (max-width: 860px) { h1 br { display: none; } .hero-side { grid-template-columns: 1fr; } }
+
+  .idiom { background: var(--sky); color: var(--ink); }
+  .idiom-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
+  .idiom-word { font-size: clamp(5rem, 13vw, 11rem); line-height: 1.75; margin-block: -.3em -.1em; text-align: center; max-width: none; }
+  .idiom-say { text-align: center; font-weight: 600; margin-inline: auto; }
+  .idiom-text { --gap: 1.2rem; font-size: 1.15rem; }
+  @media (max-width: 800px) { .idiom-grid { grid-template-columns: 1fr; } .idiom-word, .idiom-say { text-align: start; margin-inline: 0; } .idiom-word { direction: ltr; unicode-bidi: plaintext; text-align: left; } }
+
+  .try { background: #fff; color: var(--ink); }
+  .try :global(.days) { margin-top: clamp(28px, 4vw, 52px); }
+  .try :global(.days-pair) { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); }
+  .try :global(.day) { text-align: start; border: 0; border-radius: 20px; padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: #dfeaff; color: var(--ink); transition: background .25s, transform .3s var(--step); }
+  .try :global(.day:hover) { transform: translateY(-4px); }
+  .try :global(.day-text) { font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.42; }
+  .try :global(.day-name) { font-stretch: 116%; font-weight: 800; font-size: 1.2rem; }
+  .try :global(.day.won) { background: var(--coral); }
+  .try :global(.day.lost) { background: #eceff3; }
+  .try :global(.days-foot) { margin-top: 24px; min-height: 52px; }
+  .try :global(:focus-visible) { outline-color: var(--deep); }
+  @media (max-width: 700px) { .try :global(.days-pair) { grid-template-columns: 1fr; } }
+
+  .how-title { max-width: 14ch; }
+  .how { margin-top: clamp(32px, 5vw, 64px); }
+  .how li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(28px, 6vw, 96px); padding-block: clamp(26px, 3.4vw, 44px); border-top: 1px solid var(--line); align-items: center; }
+  .shot { background: var(--raised); border-radius: 16px; padding: 24px 26px; display: grid; gap: 8px; }
+  .shot b { font-stretch: 112%; font-size: 1.25rem; line-height: 1.2; }
+  .shot.aside { background: var(--navy); }
+  .shares { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3px; max-width: none; color: var(--ink); font-size: .875rem; font-weight: 650; line-height: 1.2; }
+  .shares span { padding: 12px 10px 44px; }
+  .s1 { background: var(--coral); border-radius: 8px 0 0 8px; } .s2 { background: #ff9ea8; } .s3 { background: var(--sky); } .s4 { background: #b9d5ff; border-radius: 0 8px 8px 0; }
+  .how-note { border-top: 1px solid var(--line); padding-top: 18px; max-width: none; }
+  @media (max-width: 760px) { .how li { grid-template-columns: 1fr; } }
+
+  .cities { background: var(--navy); }
+  .cities h2 + p { margin-top: 18px; }
+  .city { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px 32px; padding-top: 28px; margin-top: 40px; border-top: 1px solid #35517f; }
+  .city p { max-width: none; font-stretch: 108%; font-weight: 600; font-size: clamp(1.05rem, 1.7vw, 1.38rem); line-height: 1.75; display: flex; flex-wrap: wrap; column-gap: 1.1em; }
+  .city a { text-decoration-color: #4c70ab; }
+  .city a:hover { color: #ff9ea8; }
+  @media (max-width: 700px) { .city { grid-template-columns: 1fr; } }
+
+  .honest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px clamp(32px, 6vw, 96px); }
+  .honest ul { --gap: 1.4rem; font-size: 1.15rem; }
+  @media (max-width: 760px) { .honest { grid-template-columns: 1fr; } }
+
+  .last { background: var(--coral); color: var(--ink); overflow: hidden; }
+  .last-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; padding-top: 64px; }
+  .last .stack { --gap: 1.8rem; padding-bottom: 64px; }
+  .last h2 { font-size: clamp(2.6rem, 7vw, 6rem); }
+  .last :global(.last-sheep) { width: min(100%, 460px); transform: scaleX(-1); margin-bottom: -6%; justify-self: center; }
+  .last :global(.last-sheep .wool) { fill: #fff; } .last :global(.last-sheep .shade) { fill: #ffd3d8; } .last :global(.last-sheep .eye) { fill: #fff; }
+  .last :global(:focus-visible) { outline-color: var(--ink); }
+  @media (max-width: 700px) { .last-in { grid-template-columns: 1fr; } .last .stack { order: -1; padding-bottom: 0; } .last :global(.last-sheep) { width: 70%; } }
+</style>

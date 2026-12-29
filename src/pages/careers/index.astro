@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CAREERS } from '../../domain/careers';
+import { FAMILIES } from '../../domain/types';
+import { to } from '../../domain/links';
+---
+<Base title="31 careers, and what the work is like: Shauq" description="What a working day looks like in 31 careers, what's hard about each, and a small way to try it before you commit to a degree.">
+  <div class="wrap page">
+    <h1>What do people do all day?</h1>
+    <p class="lead intro">Read about the day before you think about the title. Each one has a small way to try the work this month, for little or no money.</p>
+    {FAMILIES.map((family) => (
+      <section>
+        <h2>{family}</h2>
+        <ul>{CAREERS.filter((c) => c.family === family).map((c) => <li><a href={to(`/careers/${c.slug}/`)}><h3>{c.name}</h3><p class="mute">{c.line}</p></a></li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .intro { margin-top: 20px; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 20px 48px; border-top: 1px solid var(--line); padding-top: 28px; margin-top: 44px; }
+  section h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 48px; }
+  a { display: grid; gap: 6px; text-decoration: none; }
+  a:hover h3 { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 3px; }
+  @media (max-width: 760px) { section { grid-template-columns: 1fr; } }
+</style>

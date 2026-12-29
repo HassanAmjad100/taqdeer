@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Plan from '../islands/Plan';
+import '../styles/explorer.css';
+---
+<Base title="My plan: Shauq" description="Your shortlist, the marks you still need, deadlines and what to get ready." noindex>
+  <div class="wrap page">
+    <noscript><p class="note">Your plan is kept on your own device, so this page needs JavaScript.</p></noscript>
+    <Plan client:load />
+  </div>
+</Base>

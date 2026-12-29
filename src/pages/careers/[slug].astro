@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import programmesJson from '../../data/programmes.json';
+import { CAREERS } from '../../domain/careers';
+import { STREAM_TEXT, TOPICS } from '../../domain/questions';
+import { STREAMS, type Career } from '../../domain/types';
+import { to } from '../../domain/links';
+
+export const getStaticPaths = () => CAREERS.map((career) => ({ params: { slug: career.slug }, props: { career } }));
+interface Props { career: Career }
+const { career } = Astro.props;
+const count = programmesJson.filter((p) => (p.careers as string[]).includes(career.slug)).length;
+const open = STREAMS.filter((s) => s !== 'undecided' && career.doors[s] !== 'closed');
+const groups = open.length === 5 ? 'Any Inter group' : open.map((s) => STREAM_TEXT[s] + (career.doors[s] === 'condition' ? ' (some universities ask for extra Maths)' : '')).join(', ');
+const nearby = CAREERS.filter((c) => c !== career && (c.family === career.family || c.topics[0] === career.topics[0])).slice(0, 4);
+---
+<Base title={`${career.name}: what the work is like`} description={`${career.line} A working day, the hard part, and a small way to try it first.`}>
+  <article class="wrap page">
+    <p><a href={to('/careers/')}>All careers</a></p>
+    <h1>{career.name}</h1>
+    <p class="lead intro">{career.line}</p>
+    <blockquote><h2>An ordinary Tuesday</h2><p>{career.day}</p></blockquote>
+    <div class="two">
+      <section class="stack"><h2>The hard part</h2><p>{career.hard}</p></section>
+      <section class="stack"><h2>Try it first</h2><p>{career.tryIt}</p></section>
+    </div>
+    <section class="facts">
+      <h2>Getting there</h2>
+      <dl>
+        <div><dt>Degree</dt><dd>{career.degree}{career.fiveYears && ' (five years)'}</dd></div>
+        <div><dt>Inter group</dt><dd>{groups}</dd></div>
+        <div><dt>Marks</dt><dd>At least {career.minInter}% in Inter for most degrees{career.minAssumed && '. This is our estimate, so check it with the university'}</dd></div>
+        <div><dt>Subjects used most</dt><dd>{career.subjects.join(', ')}</dd></div>
+        <div><dt>Suits people who like</dt><dd>{career.topics.map((t) => TOPICS[(t ?? 1) - 1]).join('; ')}</dd></div>
+      </dl>
+      <div class="row">
+        {count > 0 ? <a class="btn" href={to(`/universities/?career=${career.slug}`)}>See {count === 1 ? 'the one programme' : `${count} programmes`}</a> : <p class="note">We haven't found a programme for this in our list yet.</p>}
+        <a href={to('/start/')}>Check if it fits you</a>
+      </div>
+    </section>
+    <section class="near"><h2>Close to this</h2><ul class="row">{nearby.map((c) => <li><a href={to(`/careers/${c.slug}/`)}>{c.name}</a></li>)}</ul></section>
+  </article>
+</Base>
+<style>
+  h1 { margin-top: 14px; }
+  .intro { margin-top: 20px; }
+  h2 { font-size: clamp(1.4rem, 2.6vw, 2.1rem); }
+  blockquote { background: var(--sky); color: var(--ink); border-radius: 22px; padding: clamp(26px, 5vw, 64px); margin-top: 48px; display: grid; gap: 20px; }
+  blockquote p { font-size: clamp(1.25rem, 2.5vw, 1.95rem); line-height: 1.34; max-width: 46ch; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 64px; margin-top: 56px; font-size: 1.15rem; }
+  .facts { margin-top: 64px; display: grid; gap: 28px; }
+  dl div { display: grid; grid-template-columns: 14em minmax(0, 1fr); gap: 4px 24px; padding-block: 14px; border-top: 1px solid var(--line); }
+  dt { color: var(--mute); }
+  .near { margin-top: 64px; }
+  .near ul { margin-top: 18px; gap: 6px 28px; }
+  .near a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { dl div { grid-template-columns: 1fr; } }
+</style>

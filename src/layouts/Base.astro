@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import { to } from '../domain/links';
+interface Props { title: string; description: string; noindex?: boolean; bare?: boolean }
+const { title, description, noindex = false, bare = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const card = new URL(to('/share.png'), Astro.site);
+const nav = [['/start/', 'Find my path'], ['/careers/', 'Careers'], ['/universities/', 'Universities'], ['/plan/', 'My plan']] as const;
+const here = (path: string) => Astro.url.pathname.startsWith(to(path));
+---
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#111314" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shauq" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="A flock of white sheep walking right along a blue hill at night. One pink sheep walks left." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="btn skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={to('/')}>shauq</a>
+        {!bare && <nav aria-label="Main"><ul>{nav.map(([path, label]) => <li><a href={to(path)} aria-current={here(path) ? 'page' : undefined}>{label}</a></li>)}</ul></nav>}
+        {bare && <a href={to('/')}>Save and leave</a>}
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    {!bare && (
+      <footer class="site-foot">
+        <div class="wrap">
+          <div class="stack">
+            <p class="brand">shauq</p>
+            <p class="mute small">Free, with no account. Your answers stay in this browser. Fees and merits were last checked on 27 December 2026, so confirm them with the university.</p>
+          </div>
+          <ul>
+            <li><a href={to('/about/')}>How it works</a></li>
+            <li><a href={to('/about/#data')}>Where the data is from</a></li>
+            <li><a href={to('/about/#privacy')}>Privacy</a></li>
+          </ul>
+          <ul>
+            <li><a href={to('/careers/')}>All 31 careers</a></li>
+            <li><a href={to('/universities/')}>All universities</a></li>
+            <li><button type="button" class="text-btn" data-clear>Clear my answers</button></li>
+          </ul>
+        </div>
+      </footer>
+    )}
+    <script>
+      import { clearAll } from '../state/store';
+      const button = document.querySelector<HTMLButtonElement>('[data-clear]');
+      let armed = 0;
+      button?.addEventListener('click', () => {
+        // Two taps instead of a dialog: shared phones make both mistakes likely.
+        if (Date.now() - armed < 5000) { clearAll(); armed = 0; button.textContent = 'Cleared'; return; }
+        armed = Date.now();
+        button.textContent = 'Tap again to clear';
+        setTimeout(() => { if (armed) { armed = 0; button.textContent = 'Clear my answers'; } }, 5000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Explorer from '../../islands/Explorer';
+import universities from '../../data/universities.json';
+import { to } from '../../domain/links';
+import '../../styles/explorer.css';
+const cities = ['Lahore', 'Islamabad'];
+---
+<Base title="Universities in Lahore and Islamabad: Shauq" description="Compare fees, entry tests and last year's closing merit for 377 programmes at universities in Lahore and Islamabad.">
+  <div class="wrap page">
+    <h1>Where could you study it?</h1>
+    <p class="lead intro">Add your budget and marks to see what fits, and the test score you'd need to reach last year's closing merit. We don't rank universities, because each one uses its own merit formula.</p>
+    <Explorer client:load />
+    <section class="all">
+      <h2>Every university we checked</h2>
+      {cities.map((city) => (
+        <div><h3>{city}</h3><ul>{universities.filter((u) => u.city === city).map((u) => <li><a href={to(`/universities/${u.slug}/`)}>{u.name}</a>{u.statusNote && <span class="mute"> ({u.statusNote.toLowerCase()})</span>}</li>)}</ul></div>
+      ))}
+    </section>
+  </div>
+</Base>
+<style>
+  .intro { margin-top: 20px; }
+  .all { margin-top: clamp(64px, 9vw, 120px); }
+  .all h3 { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .all ul { columns: 3 260px; column-gap: 40px; margin-top: 16px; }
+  .all li { break-inside: avoid; padding-block: 6px; }
+</style>
