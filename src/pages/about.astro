@@ -1,4 +1,5 @@
 ---
+import Maker from '../components/Maker.astro';
 import Base from '../layouts/Base.astro';
 import programmes from '../data/programmes.json';
 import universities from '../data/universities.json';
@@ -40,6 +41,7 @@ const closing = programmes.filter((p) => p.merit.closing !== null).length;
         <p>On a shared phone or a school computer, use "Clear my answers" at the bottom of the page when you finish.</p>
       </div>
     </section>
+    <div class="who"><Maker /></div>
     <a class="btn big" href={to('/start/')}>Find my path</a>
   </article>
 </Base>
@@ -49,6 +51,7 @@ const closing = programmes.filter((p) => p.merit.closing !== null).length;
   h1 + section { margin-top: 56px; }
   h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
   section .stack { --gap: 1.2rem; font-size: 1.1rem; }
+  .who { border-top: 1px solid var(--line); padding-block: clamp(36px, 5vw, 60px); }
   dl div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 16px; padding-block: 8px; }
   dt { font-weight: 650; }
   @media (max-width: 760px) { section { grid-template-columns: 1fr; } }

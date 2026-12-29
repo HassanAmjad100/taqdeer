@@ -17,3 +17,15 @@ const wool = [[34, 46, 16], [48, 35, 16], [66, 33, 17], [82, 41, 15], [78, 55, 1
     <circle class="eye" cx="103" cy="37" r="2.3" />
   </g>
 </svg>
+<style is:global>
+  .sheep-art { display: block; width: 100%; height: auto; overflow: visible; }
+  .sheep-art .wool { fill: #fff; }
+  .sheep-art .shade { fill: #c3d6f5; }
+  .sheep-art .leg, .sheep-art .face { fill: #0d1524; }
+  .sheep-art .eye { fill: #fff; }
+  .sheep-art.odd .wool { fill: #ff6b7a; }
+  .sheep-art.odd .shade { fill: #d8404f; }
+  .sheep-art .leg { transform-box: fill-box; transform-origin: 50% 0; }
+  .sheep-art .leg.a { transform: rotate(-11deg); }
+  .sheep-art .leg.b { transform: rotate(9deg); }
+</style>

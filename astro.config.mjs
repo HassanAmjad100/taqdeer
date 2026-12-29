@@ -7,6 +7,8 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   output: 'static',
   trailingSlash: 'always',
+  // Pages load when a link is pointed at or touched, so moving around feels instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [preact()],
   build: { inlineStylesheets: 'never' },
   security: {

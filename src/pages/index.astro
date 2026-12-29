@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Flock from '../components/Flock.astro';
+import Maker from '../components/Maker.astro';
 import Sheep from '../components/Sheep.astro';
 import TwoDays from '../islands/TwoDays';
 import programmes from '../data/programmes.json';
@@ -22,13 +23,14 @@ const noMerit = programmes.filter((p) => p.merit.closing === null).length;
       </div>
     </div>
     <Flock />
-    <p class="hint wrap" data-flock-count aria-hidden="true">Tap a sheep.</p>
+    <p class="hint wrap" data-flock-count aria-hidden="true"></p>
   </section>
 
   <section class="idiom">
     <div class="wrap band idiom-grid">
       <div>
-        <p class="urdu idiom-word" lang="ur" dir="rtl">بھیڑ چال</p>
+        {/* Drawn as a shape, set in Gulzar: Nastaliq line heights differ between browsers and used to push the word into the caption. */}
+        <svg class="idiom-word" viewBox="25 -445 1387 639" role="img" aria-label="بھیڑ چال" lang="ur"><path d="M136 180Q100 180 75 163Q50 146 38 115Q25 84 25 44Q25 0 40 -50Q54 -100 74 -148L90 -144Q76 -104 65 -68Q53 -32 53 8Q53 36 64 57Q76 79 98 92Q121 104 153 104Q206 104 243 80Q280 56 300 17Q313 -10 316 -39Q320 -69 320 -91Q320 -102 319 -125Q318 -147 318 -175Q317 -204 316 -233Q315 -263 314 -290Q314 -317 314 -336Q314 -353 314 -364Q315 -376 318 -386Q320 -397 326 -411Q331 -424 340 -445L350 -442L352 -179Q352 -116 344 -64Q336 -12 320 28Q310 50 295 77Q280 104 257 127Q234 150 204 166Q174 180 136 180ZM464 0H464Q442 0 430 -19Q418 -38 414 -73Q411 -100 411 -132Q412 -164 413 -200Q414 -230 415 -246Q416 -264 418 -275Q419 -286 422 -298L440 -355L448 -354L442 -155Q442 -130 444 -110Q446 -90 456 -79Q466 -68 487 -68H488Q490 -58 487 -44Q484 -30 479 -18Q474 -6 464 0ZM556 118Q553 118 548 116Q532 111 523 101Q514 90 514 80Q514 72 518 64Q523 58 526 53L544 30H548Q552 43 564 51Q576 59 588 62L622 16H625Q629 30 640 36Q651 44 664 46Q672 48 672 54Q672 58 668 64L644 98Q640 104 634 104Q630 104 624 103Q612 98 604 92Q594 85 590 78L567 112Q562 118 556 118ZM605 194Q604 194 602 194Q600 194 597 193Q581 189 574 179Q566 170 566 160Q566 152 570 145Q574 138 578 134L593 113H596Q600 125 612 132Q624 138 634 140Q642 142 642 148Q642 150 639 156L614 188Q611 194 605 194ZM472 -55 493 -125Q502 -154 513 -169Q524 -184 537 -190Q550 -196 563 -196Q578 -196 593 -190Q609 -184 622 -184Q625 -184 630 -185Q635 -186 642 -190L651 -183L637 -164Q630 -155 625 -150Q619 -145 614 -143Q604 -116 588 -90Q574 -64 554 -42Q536 -24 514 -12Q492 0 466 0H464Q464 -3 467 -13Q469 -22 473 -34Q477 -46 482 -56ZM507 -108 493 -68Q525 -69 551 -91Q578 -114 598 -144Q586 -147 574 -150Q562 -154 552 -154Q546 -154 538 -151Q530 -149 522 -140Q514 -130 507 -108ZM796 -168 795 -178Q804 -180 813 -182L842 -230Q844 -234 845 -238Q846 -242 845 -248L843 -280Q842 -292 843 -301Q843 -310 848 -321L858 -342H864V-292Q864 -282 863 -274Q862 -266 860 -256Q868 -266 877 -272Q885 -278 892 -278Q902 -278 906 -271Q910 -264 910 -254Q910 -242 906 -228Q900 -214 892 -202Q883 -190 872 -181Q860 -173 848 -172ZM844 -212 826 -188Q855 -198 873 -211Q892 -224 899 -232Q897 -241 892 -244Q888 -248 884 -248Q874 -248 866 -239Q856 -230 844 -212ZM758 102 756 94Q781 82 805 61Q829 40 848 16Q880 -26 904 -65Q927 -104 950 -134Q966 -153 987 -168Q1008 -184 1034 -184Q1047 -184 1060 -179Q1050 -146 1028 -130Q1011 -131 996 -124Q982 -117 971 -107Q960 -98 954 -90Q936 -72 922 -48Q908 -24 891 2Q874 28 846 55Q840 62 826 73Q812 84 794 92Q776 101 758 102ZM1005 66Q1002 66 996 64Q980 60 972 49Q962 39 962 28Q962 20 967 13Q972 6 975 2L993 -22H996Q1000 -8 1012 0Q1024 8 1037 10L1070 -35H1074Q1078 -22 1088 -15Q1100 -8 1112 -6Q1120 -4 1120 3Q1120 7 1117 12L1092 47Q1088 53 1082 53Q1078 53 1073 52Q1061 47 1052 40Q1043 34 1038 27L1016 60Q1011 66 1005 66ZM882 -16Q884 -23 890 -35Q896 -48 904 -62Q912 -76 920 -89Q928 -102 934 -112Q958 -149 977 -166Q996 -184 1012 -189Q1028 -194 1041 -194Q1054 -194 1065 -190Q1075 -186 1079 -186Q1081 -172 1077 -157Q1074 -142 1067 -132Q1061 -122 1056 -119Q1053 -119 1044 -122Q1035 -124 1023 -124Q1003 -124 981 -113Q958 -102 938 -70Q926 -52 912 -36Q898 -20 882 -16ZM1054 -119Q1056 -128 1059 -142Q1063 -155 1068 -168Q1074 -180 1078 -186Q1078 -186 1078 -186L1120 -256Q1140 -290 1155 -307Q1170 -324 1188 -324Q1202 -324 1212 -313Q1222 -302 1224 -284Q1241 -290 1258 -290Q1274 -290 1286 -282Q1298 -275 1298 -258Q1298 -247 1292 -234Q1286 -222 1275 -210Q1264 -198 1251 -189Q1230 -174 1204 -170Q1178 -164 1142 -164Q1123 -143 1098 -131Q1073 -119 1056 -119ZM1098 -192Q1141 -208 1166 -228Q1191 -248 1196 -258Q1196 -267 1189 -276Q1182 -284 1172 -284Q1162 -284 1153 -274Q1143 -265 1129 -242ZM1167 -190Q1204 -194 1232 -204Q1259 -214 1266 -226Q1266 -240 1256 -247Q1245 -253 1229 -253Q1224 -253 1219 -252Q1214 -252 1208 -251Q1199 -234 1189 -219Q1180 -204 1167 -190ZM1373 -108Q1371 -108 1369 -108Q1366 -108 1364 -108Q1344 -114 1334 -125Q1324 -136 1324 -147Q1324 -156 1329 -163Q1334 -170 1338 -175L1356 -199H1358Q1366 -186 1376 -178Q1387 -170 1404 -166Q1412 -165 1412 -159Q1412 -156 1408 -150L1384 -114Q1381 -110 1379 -109Q1376 -108 1373 -108ZM1226 -272 1216 -276Q1225 -298 1241 -320Q1256 -342 1278 -362Q1299 -381 1324 -395Q1350 -408 1376 -414L1382 -410Q1378 -397 1372 -385Q1365 -372 1359 -364Q1332 -358 1310 -347Q1287 -337 1266 -319Q1246 -302 1226 -272Z" /></svg>
         <p class="idiom-say">bhair chaal, "the way sheep walk"</p>
       </div>
       <div class="stack idiom-text">
@@ -95,6 +97,8 @@ const noMerit = programmes.filter((p) => p.merit.closing === null).length;
     </div>
   </section>
 
+  <section class="band"><div class="wrap"><Maker /></div></section>
+
   <section class="last">
     <div class="wrap last-in">
       <Sheep class="odd last-sheep" />
@@ -124,10 +128,10 @@ const noMerit = programmes.filter((p) => p.merit.closing === null).length;
 
   .idiom { background: var(--sky); color: var(--ink); }
   .idiom-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
-  .idiom-word { font-size: clamp(5rem, 13vw, 11rem); line-height: 1.75; margin-block: -.3em -.1em; text-align: center; max-width: none; }
-  .idiom-say { text-align: center; font-weight: 600; margin-inline: auto; }
+  .idiom-word { display: block; width: min(100%, 520px); height: auto; margin-inline: auto; fill: currentColor; overflow: visible; }
+  .idiom-say { text-align: center; font-weight: 600; margin: clamp(20px, 2.4vw, 32px) auto 0; }
   .idiom-text { --gap: 1.2rem; font-size: 1.15rem; }
-  @media (max-width: 800px) { .idiom-grid { grid-template-columns: 1fr; } .idiom-word, .idiom-say { text-align: start; margin-inline: 0; } .idiom-word { direction: ltr; unicode-bidi: plaintext; text-align: left; } }
+  @media (max-width: 800px) { .idiom-grid { grid-template-columns: 1fr; } .idiom-word { width: min(78%, 340px); } .idiom-word, .idiom-say { margin-inline: 0; text-align: start; } }
 
   .try { background: #fff; color: var(--ink); }
   .try :global(.days) { margin-top: clamp(28px, 4vw, 52px); }

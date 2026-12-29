@@ -1,12 +1,5 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
-@font-face {
-  font-family: 'Gulzar Subset';
-  src: url('../fonts/gulzar-subset.woff2') format('woff2');
-  font-display: swap;
-  unicode-range: U+0600-06FF;
-}
-
 :root {
   color-scheme: dark;
   --night: #111314;
@@ -57,7 +50,6 @@ button { cursor: pointer; }
 .lead { font-size: clamp(1.12rem, 1.7vw, 1.4rem); line-height: 1.45; color: var(--mute); }
 .mute { color: var(--mute); }
 .small { font-size: .9375rem; }
-.urdu { font-family: 'Gulzar Subset', 'Noto Nastaliq Urdu', serif; font-weight: 400; letter-spacing: 0; line-height: 2; font-stretch: normal; }
 .stack > * + * { margin-top: var(--gap, 1rem); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

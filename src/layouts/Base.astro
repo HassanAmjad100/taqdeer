@@ -1,4 +1,6 @@
 ---
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { MAKER } from '../data/maker';
 import '../styles/global.css';
 import { to } from '../domain/links';
 interface Props { title: string; description: string; noindex?: boolean; bare?: boolean }
@@ -19,6 +21,7 @@ const here = (path: string) => Astro.url.pathname.startsWith(to(path));
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     {known && <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#111314" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -49,6 +52,7 @@ const here = (path: string) => Astro.url.pathname.startsWith(to(path));
           <div class="stack">
             <p class="brand">taqdeer</p>
             <p class="mute small">Free, with no account. Your answers stay in this browser. Fees and merits were last checked on 27 December 2026, so confirm them with the university.</p>
+            <p class="small">Made by <a href={to('/about/#maker')}>{MAKER.name}</a></p>
           </div>
           <ul>
             <li><a href={to('/about/')}>How it works</a></li>
