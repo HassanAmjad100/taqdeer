@@ -3,7 +3,7 @@ import { MAKER } from '../data/maker';
 import { to } from '../domain/links';
 ---
 <div class:list={['maker', { faced: MAKER.photo }]} id="maker">
-  {MAKER.photo && <img src={to(MAKER.photo)} width="640" height="640" loading="lazy" decoding="async" alt={MAKER.name} />}
+  {MAKER.photo && <img src={to(MAKER.photo)} width="800" height="800" loading="lazy" decoding="async" alt={MAKER.name} />}
   <div class="stack">
     <h2>I'm {MAKER.name}. I made this.</h2>
     <p>I want to change how we look at careers. Too many of us pick one because it's trending or because it sounds good when relatives ask, and then spend thirty years doing it.</p>
@@ -15,7 +15,7 @@ import { to } from '../domain/links';
   .maker { scroll-margin-top: 32px; }
   .maker .stack { --gap: 1.2rem; font-size: 1.15rem; max-width: 760px; }
   .maker h2 { font-size: clamp(1.9rem, 4.2vw, 3.4rem); max-width: 16ch; }
-  .faced { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px clamp(32px, 6vw, 88px); align-items: center; }
-  .faced img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 22px; }
+  .faced { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 88px); align-items: center; }
+  .faced img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22px; }
   @media (max-width: 700px) { .faced { grid-template-columns: 1fr; } .faced img { width: min(60%, 260px); } }
 </style>

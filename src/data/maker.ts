@@ -2,5 +2,5 @@
 export const MAKER: { name: string; linkedin: string | null; photo: string | null } = {
   name: 'Hassan Amjad',
   linkedin: null,
-  photo: null,
+  photo: '/hassan-amjad.webp',
 };

@@ -38,3 +38,10 @@ test('the footer leads to who made the site', async ({ page }) => {
   await expect(page).toHaveURL(/\/about\/#maker$/);
   await expect(page.getByRole('heading', { name: /I'm Hassan Amjad/ })).toBeInViewport();
 });
+
+test('the photo of the maker loads', async ({ page }) => {
+  await page.goto('/about/#maker');
+  const photo = page.getByRole('img', { name: 'Hassan Amjad' });
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBe(800);
+});
