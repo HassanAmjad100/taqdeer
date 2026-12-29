@@ -7,7 +7,7 @@ import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
 const root = 'dist-portable';
-const about = 'Shauq, a career planner for 11th and 12th grade students in Pakistan. Answer questions about what you enjoy, get three or four careers with reasons, compare universities in Lahore and Islamabad, and build a plan. Dark illustrated site with a flock of sheep walking one way and one pink sheep walking the other.';
+const about = 'Taqdeer, a career planner for 11th and 12th grade students in Pakistan. Answer questions about what you enjoy, get three or four careers with reasons, compare universities in Lahore and Islamabad, and build a plan. Dark illustrated site with a flock of sheep walking one way and one pink sheep walking the other.';
 const files = (await readdir(root, { recursive: true })).map((f) => join(root, f));
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const up = `${relative(dirname(file), root) || '.'}/`;

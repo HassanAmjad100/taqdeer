@@ -1,8 +1,8 @@
-# Shauq
+# Taqdeer
 
 A free career planner for students in 11th and 12th in Pakistan. It starts with what a student enjoys, suggests three or four careers, and shows where to study them in Lahore and Islamabad.
 
-*Shauq* (شوق) is the thing you do without being told to. Its opposite here is *bhair chaal* (بھیڑ چال), the way sheep walk.
+*Taqdeer* (تقدیر) is destiny, and the idea here is to take it into your own hands. What the site pushes against is *bhair chaal* (بھیڑ چال), the way sheep walk.
 
 ## Run it
 
@@ -18,7 +18,7 @@ Browser tests need Chromium once: `npx playwright install chromium`. To use a Ch
 
 ## Put it online
 
-`npm run build` writes plain files to `dist/`. Any static host works, and Vercel, Netlify and Cloudflare Pages pick up the security headers from this repository. Set `SITE_URL` to the real address so that link previews work, for example `SITE_URL=https://shauq.vercel.app`.
+`npm run build` writes plain files to `dist/`. Any static host works, and Vercel, Netlify and Cloudflare Pages pick up the security headers from this repository. Set `SITE_URL` to the real address so that link previews work, for example `SITE_URL=https://example.com`.
 
 ## Change things
 

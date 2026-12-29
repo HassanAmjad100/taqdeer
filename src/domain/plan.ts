@@ -51,12 +51,12 @@ export function calendarFile(items: readonly PlanItem[], now: Date): string | nu
   }
   if (seen.size === 0) return null;
   const stamp = `${now.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Shauq//Plan//EN'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Taqdeer//Plan//EN'];
   for (const uni of seen.values()) {
     const dates = uni.dates;
     if (!dates?.deadline) continue;
     lines.push(
-      'BEGIN:VEVENT', `UID:${uni.slug}-${dates.deadline}@shauq`, `DTSTAMP:${stamp}`,
+      'BEGIN:VEVENT', `UID:${uni.slug}-${dates.deadline}@taqdeer`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${dates.deadline.replaceAll('-', '')}`,
       `SUMMARY:${escapeIcs(`${uni.name}: deadline`)}`,
       `DESCRIPTION:${escapeIcs(`${dates.text ?? ''} Confirm on the university's site.`.trim())}`,

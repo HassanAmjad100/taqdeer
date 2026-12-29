@@ -12,12 +12,12 @@ const by = (city: string) => listed.filter((u) => u.city === city);
 const short = (name: string) => name.replace(/, (Lahore|Islamabad|Rawat) campus(es)?$/, '').replace(/^.*\((UET|GCU|LUMS|UMT|UCP|UOL|ITU|CUST|IIUI|NUTECH|UBAS)\)$/, '$1');
 const noMerit = programmes.filter((p) => p.merit.closing === null).length;
 ---
-<Base title="Shauq: find a career you'd enjoy, not the one everyone picks" description="A free career planner for 11th and 12th graders in Pakistan. Start with what you enjoy, then see the universities in Lahore and Islamabad that teach it.">
+<Base title="Taqdeer: find a career you'd enjoy, not the one everyone picks" description="A free career planner for 11th and 12th graders in Pakistan. Start with what you enjoy, then see the universities in Lahore and Islamabad that teach it.">
   <section class="hero">
     <div class="wrap hero-copy">
       <h1>Everyone is going <br />that way. Are you?</h1>
       <div class="hero-side">
-        <p class="lead">Shauq helps students in 11th and 12th find work they'd enjoy, then shows which universities in Lahore and Islamabad teach it.</p>
+        <p class="lead">Taqdeer helps students in 11th and 12th find work they'd enjoy, then shows which universities in Lahore and Islamabad teach it.</p>
         <div class="row"><a class="btn big" href={to('/start/')}>Find my path</a><span class="mute">17 short steps. Free, no account.</span></div>
       </div>
     </div>
@@ -100,6 +100,7 @@ const noMerit = programmes.filter((p) => p.merit.closing === null).length;
       <Sheep class="odd last-sheep" />
       <div class="stack">
         <h2>Turn around.</h2>
+        <p class="last-line">Take your taqdeer into your own hands.</p>
         <a class="btn dark big" href={to('/start/')}>Find my path</a>
       </div>
     </div>
@@ -169,6 +170,7 @@ const noMerit = programmes.filter((p) => p.merit.closing === null).length;
   .last-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; padding-top: 64px; }
   .last .stack { --gap: 1.8rem; padding-bottom: 64px; }
   .last h2 { font-size: clamp(2.6rem, 7vw, 6rem); }
+  .last .last-line { font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 600; font-stretch: 108%; line-height: 1.3; }
   .last :global(.last-sheep) { width: min(100%, 460px); transform: scaleX(-1); margin-bottom: -6%; justify-self: center; }
   .last :global(.last-sheep .wool) { fill: #fff; } .last :global(.last-sheep .shade) { fill: #ffd3d8; } .last :global(.last-sheep .eye) { fill: #fff; }
   .last :global(:focus-visible) { outline-color: var(--ink); }

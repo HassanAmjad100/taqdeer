@@ -22,5 +22,5 @@ export const finished = {
   finished: true, chosen: null as string | null, budget: 450000 as number | null, shortlist: [] as string[], done: [] as string[],
 };
 export const seed = (page: Page, session: unknown) =>
-  page.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('shauq.v1', s); sessionStorage.setItem('seeded', '1'); } }, typeof session === 'string' ? session : JSON.stringify(session));
-export const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('shauq.v1') ?? 'null'));
+  page.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('taqdeer.v1', s); sessionStorage.setItem('seeded', '1'); } }, typeof session === 'string' ? session : JSON.stringify(session));
+export const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('taqdeer.v1') ?? 'null'));

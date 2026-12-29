@@ -23,7 +23,7 @@ const here = (path: string) => Astro.url.pathname.startsWith(to(path));
     <meta name="theme-color" content="#111314" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Shauq" />
+    <meta property="og:site_name" content="Taqdeer" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {known && <meta property="og:url" content={canonical} />}
@@ -37,7 +37,7 @@ const here = (path: string) => Astro.url.pathname.startsWith(to(path));
     <a class="btn skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="brand" href={to('/')}>shauq</a>
+        <a class="brand" href={to('/')}>taqdeer</a>
         {!bare && <nav aria-label="Main"><ul>{nav.map(([path, label]) => <li><a href={to(path)} aria-current={here(path) ? 'page' : undefined}>{label}</a></li>)}</ul></nav>}
         {bare && <a href={to('/')}>Save and leave</a>}
       </div>
@@ -47,7 +47,7 @@ const here = (path: string) => Astro.url.pathname.startsWith(to(path));
       <footer class="site-foot">
         <div class="wrap">
           <div class="stack">
-            <p class="brand">shauq</p>
+            <p class="brand">taqdeer</p>
             <p class="mute small">Free, with no account. Your answers stay in this browser. Fees and merits were last checked on 27 December 2026, so confirm them with the university.</p>
           </div>
           <ul>

@@ -16,7 +16,7 @@ export interface Session {
   done: string[];
 }
 
-export const KEY = 'shauq.v1';
+export const KEY = 'taqdeer.v1';
 export const MAX_SHORTLIST = 5;
 export const MAX_BUDGET = 20_000_000;
 

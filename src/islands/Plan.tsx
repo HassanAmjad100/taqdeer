@@ -65,7 +65,7 @@ export default function Plan() {
   const download = () => {
     if (!calendar) return;
     const url = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'shauq-deadlines.ics' });
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'taqdeer-deadlines.ics' });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   };
